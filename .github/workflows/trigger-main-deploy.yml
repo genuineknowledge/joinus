@@ -1,0 +1,20 @@
+# joinus 不单独发布 Pages，统一由主站 genuineknowledge/genuineknowledge.github.io
+# 发布到 https://www.genuineknowledge.cn/joinus/。push 到 main 后触发主站部署。
+name: Trigger main site deploy
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trigger-main-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 触发主站部署
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
+        run: gh workflow run hugo-deploy.yml -R genuineknowledge/genuineknowledge.github.io --ref main
